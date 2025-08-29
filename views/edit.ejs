@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Edit Insta Post</title>
+    </head>
+    <body>
+        <h1>Edit Your Insta Post</h1>
+        <h2>@<%= insta_posts.username %></h2>
+        <form method="post" action="/posts/<%=insta_posts.id%>?_method=PATCH">
+            <textarea placeholder="caption" name="caption" rows="10" cols="30"><%=insta_posts.caption%></textarea>
+            <button>Submit</button>
+        </form>
+    </body>
+</html>

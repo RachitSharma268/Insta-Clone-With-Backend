@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Insta Posts</title>
+       <link rel="stylesheet" href="/assets/style.css">
+    </head>
+    <body>
+        <h1 class="about_page">Insta Posts:</h1>
+
+        <div class="posts">
+            <%for(let insta_posts of insta_post) {%>
+                <div class="cards">
+                    <h1>@<%= insta_posts.username %></h1>
+                    <h3>id:<%= insta_posts.id %></h3>
+                    <img  src="<%= insta_posts.image %>"alt="<%=insta_posts.username%> photos">
+                    <h3>Caption:<%=insta_posts.caption%></h3>
+                    <a href="http://localhost:8080/posts/<%=insta_posts.id%>">See in detail</a>
+                    <a href="http://localhost:8080/posts/<%= insta_posts.id%>/edit">Edit</a>
+                    <form method="post" action="/posts/<%= insta_posts.id%>?_method=DELETE">
+                        <button>Delete</button>
+                    </form>
+                <div>
+                    <ur>
+            <%  } %> 
+            <br><br><br>
+            <a href="http://localhost:8080/posts/new">Create New Insta Post</a>   
+        </div>
+       
+    </body>
+</html>
